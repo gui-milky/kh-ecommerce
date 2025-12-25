@@ -5,8 +5,10 @@ import { ReactNode, useEffect, useState } from 'react'
 import { CartProvider } from './context/CartContext'
 import { supabase } from '../supabaseClient'
 
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const [userEmail, setUserEmail] = useState<string | null>(null)
+  
 
   useEffect(() => {
     async function getUser() {
@@ -19,13 +21,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   async function handleLogout() {
     await supabase.auth.signOut()
     setUserEmail(null) // clear UI
+    
     // optional: clear cart too
     localStorage.removeItem('cart')
   }
 
+  
   return (
     <html lang="en">
       <body>
+        <h1 >   Welcome to "Yoeyar" E-commerce! </h1>
+        <p>  powered by: Geeks</p>
         <CartProvider>
           <nav style={{ padding: '10px', background: '#eee' }}>
             <Link href="/" style={{ marginRight: '15px' }}>Home</Link>

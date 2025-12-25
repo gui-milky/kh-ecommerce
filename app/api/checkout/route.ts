@@ -5,6 +5,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-11-17.clover',
 })
 
+
+
 export async function POST(req: Request) {
   try {
     const { items, userId } = await req.json()
@@ -24,6 +26,8 @@ export async function POST(req: Request) {
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/checkout`,
       metadata: { userId },
     })
+
+    
 
     return NextResponse.json({ url: session.url })
   } catch (err: any) {
