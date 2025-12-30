@@ -13,22 +13,35 @@ export default function Login() {
   }
 
   async function handleSignup() {
-  const { data, error } = await supabase.auth.signUp({ email, password })
-  if (error) {
-    alert(error.message)
-  } else {
-    alert(`Account created for ${data.user?.email}`)
+    const { data, error } = await supabase.auth.signUp({ email, password })
+    if (error) alert(error.message)
+    else alert(`Account created for ${data.user?.email}`)
   }
-  }
-
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Login / Signup</h1>
-      <input placeholder="Email" onChange={e => setEmail(e.target.value)} />
-      <input type="password" placeholder="Password" onChange={e => setPassword(e.target.value)} />
-      <button onClick={handleLogin}>Login</button>
-      <button onClick={handleSignup}>Signup</button>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h1>Welcome Back</h1>
+        
+        <input 
+          className="auth-input"
+          placeholder="Email Address" 
+          onChange={e => setEmail(e.target.value)} 
+        />
+        
+        <input 
+          className="auth-input"
+          type="password" 
+          placeholder="Password" 
+          onChange={e => setPassword(e.target.value)} 
+        />
+        
+        <button className="btn-login" onClick={handleLogin}>Login</button>
+        
+        <hr style={{ border: '0.5px solid #eee', margin: '10px 0' }} />
+        
+        <button className="btn-signup" onClick={handleSignup}>Create New Account</button>
+      </div>
     </div>
   )
 }

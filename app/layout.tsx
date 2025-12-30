@@ -30,8 +30,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <h1 >   Welcome to "Yoeyar" E-commerce! </h1>
-        <p>  powered by: Geeks</p>
+        <h1 >   Welcome to "Yoeyar"</h1>
+        <p>  Powered by: Geeks</p>
         <CartProvider>
           <nav style={{ padding: '10px', background: '#eee' }}>
             <Link href="/" style={{ marginRight: '15px' }}>Home</Link>

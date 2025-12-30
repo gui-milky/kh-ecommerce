@@ -6,6 +6,7 @@ export default function AdminDashboard() {
   const [orders, setOrders] = useState<any[]>([])
   const [products, setProducts] = useState<any[]>([])
   const [newProduct, setNewProduct] = useState({ name: '', price: 0 })
+  const [users, setUsers] = useState<any[]>([])
 
   useEffect(() => {
     async function fetchData() {
@@ -19,8 +20,14 @@ export default function AdminDashboard() {
         .select('*')
         .order('created_at', { ascending: false })
 
+      // Fetch users (from Supabase auth.users table) 
+      const { data: usersData, error } = await supabase 
+      .from('profiles') // 👈 use your user profile table .select('*')  
+      .select('*')
+      
       setOrders(ordersData || [])
       setProducts(productsData || [])
+      setUsers(usersData || [])
     }
     fetchData()
   }, [])
