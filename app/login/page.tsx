@@ -17,6 +17,7 @@ export default function Login() {
     if (error) alert(error.message)
     else alert(`Account created for ${data.user?.email}`)
   }
+  
 
   return (
     <div className="auth-container">

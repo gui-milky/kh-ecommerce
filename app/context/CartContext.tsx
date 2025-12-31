@@ -2,25 +2,25 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 
 type Product = {
+  name: ReactNode
   price: number
   id: number
-  // ... other fields
 }
 
 type CartContextType = {
   cartItems: Product[]
   addToCart: (product: Product) => void
+  removeFromCart: (id: number) => void // 1. Add this type
   clearCart: () => void
-  loading: boolean // <-- Add loading state type
+  loading: boolean
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<Product[]>([])
-  const [loading, setLoading] = useState(true) // <-- Initialize loading as true
+  const [loading, setLoading] = useState(true)
 
-  // Load cart from localStorage on first render
   useEffect(() => {
     try {
       const stored = localStorage.getItem('cart')
@@ -28,37 +28,39 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setCartItems(JSON.parse(stored))
       }
     } catch (error) {
-      console.error("Failed to load cart from localStorage", error)
+      console.error("Failed to load cart", error)
     } finally {
-      setLoading(false) // <-- Set loading to false once complete
+      setLoading(false)
     }
   }, [])
 
-  // Save cart to localStorage whenever it changes
   useEffect(() => {
-    // Only save if we are past the initial loading phase
     if (!loading) { 
         localStorage.setItem('cart', JSON.stringify(cartItems))
     }
-  }, [cartItems, loading]) // Depend on loading as well
+  }, [cartItems, loading])
 
   function addToCart(product: Product) {
     setCartItems(prev => [...prev, product])
   }
 
-  function clearCart() {
-    setCartItems([])
-    // The second useEffect handles the localStorage removal now
+  // 2. Add this function to handle removing items by ID
+  function removeFromCart(id: number) {
+    setCartItems(prev => prev.filter(item => item.id !== id))
   }
 
-  // Include loading in the provided value
+  function clearCart() {
+    setCartItems([])
+  }
+
+  // 3. Include removeFromCart in the value
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, clearCart, loading }}>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart, loading }}>
       {children}
     </CartContext.Provider>
   )
 }
-// ... useCart function remains the same
+
 export function useCart() {
   const context = useContext(CartContext)
   if (!context) throw new Error('useCart must be used within a CartProvider')

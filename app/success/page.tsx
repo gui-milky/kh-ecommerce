@@ -27,7 +27,7 @@ export default function Success() {
   return (
     <div className="success-container">
       <h1 className="success-title">✅ Payment Successful!</h1>
-      <p className="success-message">Your order has been saved. Thank you for shopping with Yoyar!</p>
+      <p className="success-message">Your order has been saved. Thank you for shopping with Yoeyar!</p>
       <a href="/" className="success-button">Back to Home</a>
     </div>
   )

@@ -2,33 +2,57 @@
 import { useCart } from '../context/CartContext'
 
 export default function Cart() {
-  // Destructure 'loading' along with 'cartItems'
-  const { cartItems, loading } = useCart() 
+  // Use removeFromCart instead of setCartItems
+  const { cartItems, removeFromCart, loading } = useCart()
 
-  // If we are still loading data from localStorage, show a loading message first
-  if (loading) {
-    return (
-      <div style={{ padding: '20px' }}>
-        <h1>Your Cart</h1>
-        <p>Loading cart items...</p>
-      </div>
-    )
-  }
+  // Logic to group items for display
+  const groupedItems = cartItems.reduce((acc, item) => {
+    const existingItem = acc.find((i) => i.id === item.id)
+    if (existingItem) {
+      existingItem.quantity += 1
+    } else {
+      acc.push({ ...item, quantity: 1 })
+    }
+    return acc
+  }, [] as (any)[])
 
-  // Once loading is complete, display the cart content
+  const total = groupedItems.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+
+  if (loading) return <div className="cart-container"><h1>Loading...</h1></div>
+
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Your Cart</h1>
-      {cartItems.length === 0 ? (
-        // This message is only shown when loading is false AND the cart is truly empty
-        <p>No items in cart yet.</p>
+    <div className="cart-container">
+      <h1 className="cart-title">🛒 Your Cart</h1>
+      {groupedItems.length === 0 ? (
+        <p>Your cart is empty.</p>
       ) : (
-        <ul>
-          {cartItems.map((item, index) => (
-            <li key={index}>{(item as any).name} - ${(item as any).price ?? 'N/A'}</li>
-          ))}
-        </ul>
+        <table className="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {groupedItems.map((item) => (
+              <tr key={item.id}>
+                <td>{item.name}</td>
+                <td>{item.quantity}</td>
+                <td>${(item.price * item.quantity).toFixed(2)}</td>
+                <td>
+                  {/* Now calling the function from Context */}
+                  <button onClick={() => removeFromCart(item.id)}>Delete All</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
+      <div className="cart-summary">
+        <strong>Total: ${total.toFixed(2)}</strong>
+      </div>
     </div>
   )
 }
